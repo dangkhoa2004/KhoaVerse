@@ -21,7 +21,7 @@ const beVietnam = Be_Vietnam_Pro({
 });
 
 const title = `${profile.brand} | ${profile.name}, Creative Software Developer`;
-const description = "Portfolio 3D tương tác của Đăng Khoa, lập trình viên tại FPT Polytechnic Hà Nội. Khám phá các dự án website, ứng dụng và game.";
+const description = "Portfolio 3D tương tác của Đăng Khoa, lập trình viên từng học tại FPT Polytechnic Hà Nội. Khám phá các dự án website, ứng dụng và game.";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,

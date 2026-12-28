@@ -65,6 +65,10 @@ export interface SkillGroup {
 }
 
 export interface Milestone {
+  /** Khoảng thời gian hiện thay cho trạng thái, ví dụ "08/2022 - 12/2024". */
+  period?: string;
+  /** Dòng phụ dưới tiêu đề, ví dụ bậc học. */
+  subtitle?: Localized;
   id: string;
   kind: "education" | "project" | "direction";
   state: "done" | "current" | "next";

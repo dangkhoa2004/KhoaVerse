@@ -16,7 +16,7 @@ const jsonLd = {
   "@type": "Person",
   name: profile.name,
   jobTitle: profile.role.en,
-  affiliation: { "@type": "CollegeOrUniversity", name: profile.education },
+  alumniOf: { "@type": "CollegeOrUniversity", name: profile.education },
   sameAs: [profile.github, profile.facebook, profile.linkedin].filter(Boolean),
   ...(siteUrl && { url: siteUrl }),
 };

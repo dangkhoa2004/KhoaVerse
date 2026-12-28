@@ -5,11 +5,13 @@ export const journey: Milestone[] = [
   {
     id: "fpt-polytechnic",
     kind: "education",
-    state: "current",
-    title: { vi: "FPT Polytechnic Hà Nội", en: "FPT Polytechnic Hanoi" },
+    state: "done",
+    period: "08/2022 - 12/2024",
+    title: { vi: "FPT Polytechnic", en: "FPT Polytechnic" },
+    subtitle: { vi: "Cao đẳng", en: "College" },
     body: {
       vi: "Học lập trình và bắt đầu tự xây dựng sản phẩm của mình.",
-      en: "Studying programming and starting to build products of my own.",
+      en: "Studied programming and started to build products of my own.",
     },
   },
   {

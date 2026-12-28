@@ -44,7 +44,7 @@ export function Journey() {
                 </span>
                 <div>
                   <p className="text-sm text-muted">
-                    {t.journey.state[item.state]}
+                    {item.period ?? t.journey.state[item.state]}
                     {item.date && (
                       <>
                         , <time dateTime={item.date}>{formatDate(item.date, locale)}</time>
@@ -52,6 +52,7 @@ export function Journey() {
                     )}
                   </p>
                   <h3 className="heading-sm mt-0.5">{pick(item.title)}</h3>
+                  {item.subtitle && <p className="font-medium">{pick(item.subtitle)}</p>}
                   <p className="mt-1.5 max-w-prose text-muted">{pick(item.body)}</p>
                   {item.projectSlug && (
                     <Link href={`/projects/${item.projectSlug}`} className="text-link">

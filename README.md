@@ -6,7 +6,7 @@
 
 <p align="center"><strong>Code. Create. Build.</strong></p>
 
-<p align="center">Portfolio 3D tương tác của <a href="https://github.com/dangkhoa2004">Đăng Khoa</a>, Software Developer / Creative Developer tại FPT Polytechnic Hà Nội.</p>
+<p align="center">Portfolio 3D tương tác của <a href="https://github.com/dangkhoa2004">Đăng Khoa</a>, Software Developer / Creative Developer, từng học tại FPT Polytechnic Hà Nội.</p>
 
 ![Trang chủ KhoaVerse với mô hình lõi năng lượng 3D](docs/preview.png)
 
@@ -125,7 +125,7 @@ Thêm một mục vào [`src/data/projects.ts`](src/data/projects.ts). Trang `/p
 ### Kỹ năng và hành trình
 
 - [`src/data/skills.ts`](src/data/skills.ts): mục có `confirmed: false` là dữ liệu mẫu cần xác nhận. Khi mọi mục đã là `true`, ghi chú ở cuối phần Kỹ năng tự biến mất.
-- [`src/data/journey.ts`](src/data/journey.ts): bỏ trống `date` nếu chưa biết chính xác thời gian.
+- [`src/data/journey.ts`](src/data/journey.ts): bỏ trống `date` nếu chưa biết chính xác thời gian. Dùng `period` cho khoảng thời gian, ví dụ `08/2022 - 12/2024`.
 
 ## Tùy chỉnh mô hình 3D
 

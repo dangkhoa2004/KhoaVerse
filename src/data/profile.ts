@@ -25,11 +25,11 @@ export const profile: Profile = {
   },
   about: {
     vi: [
-      "Mình là Đăng Khoa, sinh viên và lập trình viên tại FPT Polytechnic Hà Nội.",
+      "Mình là Đăng Khoa, lập trình viên, từng học tại FPT Polytechnic Hà Nội.",
       "Mình quan tâm đến ba hướng: website, ứng dụng và game. Với mình, code chỉ là một nửa công việc. Nửa còn lại là hiểu người dùng cần gì, rồi chăm chút giao diện và cảm giác khi họ sử dụng.",
     ],
     en: [
-      "I'm Đăng Khoa, a student and developer at FPT Polytechnic Hanoi.",
+      "I'm Đăng Khoa, a developer who studied at FPT Polytechnic Hanoi.",
       "I work across three areas: websites, apps and games. To me, code is only half of the job. The other half is understanding what people need, then caring about the interface and how it feels to use.",
     ],
   },

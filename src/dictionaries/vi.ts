@@ -41,7 +41,7 @@ export const vi = {
     facts: "Thông tin",
     name: "Tên",
     role: "Vai trò",
-    education: "Học tại",
+    education: "Học vấn",
     interests: "Quan tâm",
     interestsValue: "Website, ứng dụng và game",
     career: "Định hướng",

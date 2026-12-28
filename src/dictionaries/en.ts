@@ -43,7 +43,7 @@ export const en: Dictionary = {
     facts: "Details",
     name: "Name",
     role: "Role",
-    education: "Studying at",
+    education: "Education",
     interests: "Interests",
     interestsValue: "Websites, apps and games",
     career: "Direction",
