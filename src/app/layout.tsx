@@ -8,6 +8,7 @@ import { I18nProvider } from "@/components/I18nProvider";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SkipLink } from "@/components/layout/SkipLink";
+import { ServiceWorker } from "@/components/Pwa";
 import { profile } from "@/data/profile";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -30,6 +31,7 @@ export const metadata: Metadata = {
   applicationName: profile.brand,
   authors: [{ name: profile.name, url: profile.github }],
   creator: profile.name,
+  appleWebApp: { capable: true, title: profile.brand, statusBarStyle: "black" },
   openGraph: {
     type: "website",
     siteName: profile.brand,
@@ -54,6 +56,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </noscript>
         <Splash />
         <I18nProvider>
+          <ServiceWorker />
           <PageEffects />
           <StarField />
           <SkipLink />

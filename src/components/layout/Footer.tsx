@@ -2,6 +2,7 @@
 
 import { ArrowUp } from "lucide-react";
 import { useI18n } from "@/components/I18nProvider";
+import { InstallButton } from "@/components/Pwa";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Logo } from "@/components/ui/Logo";
@@ -25,6 +26,7 @@ export function Footer({ year }: { year: number }) {
             <BrandIcon name="github" />
             GitHub
           </ExternalLink>
+          <InstallButton />
           <button
             type="button"
             className="text-link"

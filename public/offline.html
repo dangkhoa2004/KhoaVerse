@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#080b16" />
+    <title>Mất kết nối | KhoaVerse</title>
+    <style>
+      body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #080b16; color: #f8fafc; font: 1.05rem/1.6 system-ui, sans-serif; }
+      main { max-width: 30rem; padding: 1.5rem; }
+      svg { width: 4.5rem; }
+      h1 { margin: 1.5rem 0 0.5rem; font-size: 2rem; line-height: 1.2; }
+      p { margin: 0; color: #94a3b8; }
+      nav { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+      a { display: inline-flex; align-items: center; min-height: 2.875rem; padding: 0 1.35rem; border: 1px solid #3a4870; border-radius: 0 0.875rem 0 0.875rem; corner-shape: bevel; color: #f8fafc; font-weight: 600; text-decoration: none; }
+      a:first-child { border-color: #8b5cf6; background: #8b5cf6; color: #080b16; }
+      a:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="a" x1="24" y1="30" x2="60" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6" /><stop offset="1" stop-color="#22d3ee" /></linearGradient></defs>
+        <path fill="#8b5cf6" d="M4 8h10v48H4zM17 30 29 8h11L25.5 34.5z" />
+        <path fill="url(#a)" d="M17 32.5 22.7 32.5 36 40.5 49 8H60L40.5 56H30z" />
+      </svg>
+      <h1>Bạn đang mất kết nối</h1>
+      <p>Trang này chưa được lưu trên máy. Kiểm tra mạng rồi thử lại.</p>
+      <p lang="en">You're offline and this page isn't saved yet. Check your connection and try again.</p>
+      <nav>
+        <a href="">Thử lại</a>
+        <a id="home" href="./">Về trang chủ</a>
+      </nav>
+    </main>
+    <script>
+      // Trang này hiện ở địa chỉ bất kỳ, nên hỏi service worker gốc của website nằm đâu.
+      navigator.serviceWorker?.ready.then((registration) => (document.getElementById("home").href = registration.scope));
+    </script>
+  </body>
+</html>

@@ -10,7 +10,7 @@
 
 ![Trang chủ KhoaVerse với mô hình lõi năng lượng 3D](docs/preview.png)
 
-Website chưa được triển khai công khai nên README này chưa có liên kết Live Demo. Sau khi triển khai, hãy thêm liên kết vào đây.
+**[Mở KhoaVerse](https://dangkhoa2004.github.io/KhoaVerse/)**
 
 ## Tính năng
 
@@ -20,6 +20,7 @@ Website chưa được triển khai công khai nên README này chưa có liên 
 - Màn mở đầu Splash Reveal, chỉ hiện một lần mỗi phiên. Các khối xuất hiện bằng 7 kiểu 3D và loang màu được bốc ngẫu nhiên, mỗi lần tải trang một khác.
 - Tagline đổi độ đậm theo con trỏ và theo nhạc, kèm audio visualizer. Nhạc nền do trình duyệt tự sinh bằng Web Audio, chỉ phát khi bấm nút.
 - Nút bật, tắt toàn bộ hiệu ứng trên thanh điều hướng, ghi nhớ lựa chọn.
+- PWA: cài được lên điện thoại và máy tính, trang đã xem vẫn mở được khi mất mạng.
 - Giao diện tiếng Việt (mặc định) và tiếng Anh, lưu lựa chọn trên trình duyệt.
 - Toàn bộ repository công khai trên GitHub, có bộ lọc Web, Ứng dụng, Game và trang chi tiết riêng.
 - Tự thay mô hình bằng hình tĩnh khi trình duyệt không chạy được WebGL.
@@ -150,6 +151,8 @@ Hình tĩnh trong [`CoreFallback.tsx`](src/components/three/CoreFallback.tsx) d�
 | Màn mở đầu | [`Splash.tsx`](src/components/effects/Splash.tsx) và `.splash` trong `globals.css` |
 | Tagline và visualizer | [`Soundstage.tsx`](src/components/sections/Soundstage.tsx) |
 | Giai điệu, nhịp, âm lượng nhạc nền | [`audio.ts`](src/lib/audio.ts) |
+| Tên, icon, lối tắt của ứng dụng cài đặt | [`manifest.ts`](src/app/manifest.ts), ảnh trong `public/images/icons` |
+| Cách lưu để dùng ngoại tuyến | [`sw.js`](public/sw.js) |
 | Đoạn mã tự gõ | [`CodeWindow.tsx`](src/components/effects/CodeWindow.tsx) |
 | Sóng trên nút, thanh cuộn, rung icon | [`globals.css`](src/app/globals.css) |
 | Danh sách mọc từ quỹ đạo | [`RepoBranches.tsx`](src/components/three/RepoBranches.tsx) |

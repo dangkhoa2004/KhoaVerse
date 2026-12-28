@@ -105,6 +105,7 @@ export const en: Dictionary = {
   },
   footer: {
     backToTop: "Back to top",
+    install: "Install app",
     rights: "Source code under the MIT License.",
   },
   notFound: {

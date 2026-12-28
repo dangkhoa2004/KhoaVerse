@@ -103,6 +103,7 @@ export const vi = {
   },
   footer: {
     backToTop: "Về đầu trang",
+    install: "Cài ứng dụng",
     rights: "Mã nguồn theo giấy phép MIT.",
   },
   notFound: {
