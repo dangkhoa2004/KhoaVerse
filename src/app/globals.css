@@ -1,0 +1,815 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #080b16;
+  --color-surface: #111827;
+  --color-raised: #182136;
+  --color-line: #26314a;
+  --color-primary: #8b5cf6;
+  --color-primary-soft: #a78bfa; /* bản sáng hơn của primary, đủ tương phản khi làm màu chữ */
+  --color-secondary: #3b82f6;
+  --color-accent: #22d3ee;
+  --color-text: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-danger: #ff6b7d;
+
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+  --font-display: var(--font-saira), var(--font-be-vietnam), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  section:focus,
+  main:focus {
+    outline: none;
+  }
+
+  /* Thanh cuộn. Firefox chỉ hỗ trợ hai thuộc tính chuẩn, các trình duyệt khác dùng bản có gradient bên dưới. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--color-primary) #0c1122;
+      scrollbar-width: thin;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0c1122;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid #0c1122;
+    border-radius: 6px;
+    background: linear-gradient(var(--color-primary), var(--color-accent));
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    border-width: 2px;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: #0c1122;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-bg);
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .section {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+  }
+
+  .heading {
+    font-size: clamp(1.9rem, 4.2vw, 3.25rem);
+    font-stretch: 112%;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .heading-sm {
+    font-size: 1.375rem;
+    font-stretch: 108%;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  /* Góc vát chéo lấy từ nét cắt của logo KV. Trình duyệt chưa hỗ trợ corner-shape sẽ thấy góc bo. */
+  .plate {
+    border: 1px solid var(--color-line);
+    border-radius: 0 1.75rem 0 1.75rem;
+    corner-shape: bevel;
+  }
+
+  .btn {
+    --wave: var(--color-accent);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    min-height: 2.875rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border: 1px solid transparent;
+    border-radius: 0 0.875rem 0 0.875rem;
+    corner-shape: bevel;
+    padding: 0.55rem 1.35rem;
+    font-weight: 600;
+    line-height: 1.3;
+    transition:
+      background-color 180ms,
+      border-color 180ms,
+      color 180ms,
+      translate 220ms ease-out;
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    color: var(--color-bg);
+  }
+
+  /* Sóng dâng lên từ đáy nút và chảy ngang khi rê chuột. */
+  .btn::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -25% auto auto -120px;
+    width: calc(100% + 240px);
+    height: 170%;
+    background: var(--wave);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100' preserveAspectRatio='none'%3E%3Cpath d='M0 12Q30 0 60 12T120 12V100H0z'/%3E%3C/svg%3E") 0 0 / 120px 100% repeat-x;
+    translate: 0 85%;
+    transition: translate 550ms cubic-bezier(0.3, 0.7, 0.2, 1);
+    animation: wave 1.5s linear infinite paused;
+  }
+
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    translate: 0 0;
+    animation-play-state: running;
+  }
+
+  .btn-secondary {
+    border-color: #3d4a6b;
+    background: rgb(17 24 39 / 0.6);
+    --wave: #6d3fe0;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-accent);
+  }
+
+  .text-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: #3d4a6b;
+    text-underline-offset: 0.35em;
+    transition: text-decoration-color 180ms;
+  }
+
+  .text-link:hover {
+    text-decoration-color: var(--color-accent);
+  }
+
+  .icon-button {
+    display: inline-grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border-radius: 0.5rem;
+    color: var(--color-muted);
+    transition:
+      color 180ms,
+      background-color 180ms;
+  }
+
+  .icon-button:hover:not(:disabled) {
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .icon-button:disabled {
+    opacity: 0.35;
+  }
+
+  .hero-in {
+    animation: hero-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+.ripple {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.55);
+  pointer-events: none;
+  animation: ripple 600ms ease-out forwards;
+}
+
+@keyframes ripple {
+  to {
+    scale: 34;
+    opacity: 0;
+  }
+}
+
+@keyframes wave {
+  to {
+    transform: translateX(120px);
+  }
+}
+
+/* Parallax: dùng thuộc tính translate riêng nên không đụng transform của Motion. */
+.parallax {
+  animation: parallax linear both;
+  animation-timeline: view();
+}
+
+.parallax-page {
+  animation: parallax-page linear both;
+  animation-timeline: scroll(root);
+}
+
+.hero-depth {
+  animation: hero-depth linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0 100vh;
+}
+
+@keyframes parallax {
+  from {
+    translate: 0 var(--shift);
+  }
+  to {
+    translate: 0 calc(var(--shift) * -1);
+  }
+}
+
+@keyframes parallax-page {
+  to {
+    translate: 0 calc(var(--shift) * -1);
+  }
+}
+
+@keyframes hero-depth {
+  to {
+    translate: 0 var(--shift);
+  }
+}
+
+/* Không có scroll timeline thì để script trong PageEffects lo, tránh chạy animation theo thời gian. */
+@supports not (animation-timeline: view()) {
+  .parallax,
+  .parallax-page,
+  .hero-depth,
+  .scroll-progress {
+    animation: none;
+  }
+}
+
+.stars {
+  position: absolute;
+  inset: 0 0 -640px;
+  background-repeat: repeat;
+}
+
+.stars-0 {
+  background-image:
+    radial-gradient(1px 1px at 40px 70px, #94a3b8, transparent), radial-gradient(1px 1px at 190px 220px, #64748b, transparent),
+    radial-gradient(1px 1px at 290px 130px, #94a3b8, transparent);
+  background-size: 340px 300px;
+  opacity: 0.5;
+}
+
+.stars-1 {
+  background-image: radial-gradient(1.5px 1.5px at 120px 90px, #a78bfa, transparent), radial-gradient(1.5px 1.5px at 380px 330px, #60a5fa, transparent);
+  background-size: 470px 430px;
+  opacity: 0.6;
+}
+
+.stars-2 {
+  background-image: radial-gradient(2px 2px at 260px 180px, #22d3ee, transparent);
+  background-size: 690px 560px;
+  opacity: 0.55;
+}
+
+.backdrop-glyph::before {
+  content: attr(data-glyph);
+  display: block;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(12rem, 32vw, 30rem);
+  font-weight: 700;
+  line-height: 0.9;
+  -webkit-text-stroke: 1px rgb(139 92 246 / 0.2);
+}
+
+.scroll-progress {
+  transform-origin: 0 50%;
+  animation: scroll-progress linear both;
+  animation-timeline: scroll(root);
+}
+
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.decode {
+  position: relative;
+  color: transparent;
+}
+
+.decode::after {
+  content: attr(data-glyph);
+  position: absolute;
+  inset: 0;
+  color: var(--color-accent);
+  text-align: center;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.15em;
+  margin-right: -0.55em;
+  background: var(--color-accent);
+  vertical-align: text-bottom;
+  animation: blink 1.1s steps(2, jump-none) infinite;
+}
+
+@keyframes blink {
+  to {
+    opacity: 0;
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.tilt {
+  position: relative;
+  height: 100%;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 250ms ease-out;
+}
+
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(139 92 246 / 0.2), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms;
+}
+
+.tilt:hover::after {
+  opacity: 1;
+}
+
+/* Icon kỹ năng: mỗi kiểu một chuyển động khi rê chuột. */
+.skill:hover .skill-icon {
+  animation: skill-spin 600ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.skill:nth-child(3n + 1):hover .skill-icon {
+  animation-name: skill-jump;
+}
+
+.skill:nth-child(3n + 2):hover .skill-icon {
+  animation-name: skill-swing;
+}
+
+@keyframes skill-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes skill-jump {
+  40% {
+    translate: 0 -9px;
+    scale: 1.12;
+  }
+}
+
+@keyframes skill-swing {
+  25% {
+    rotate: -18deg;
+  }
+  70% {
+    rotate: 14deg;
+  }
+}
+
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.glitch::before {
+  color: var(--color-accent);
+  animation: glitch 2.6s steps(1) infinite;
+}
+
+.glitch::after {
+  color: var(--color-danger);
+  animation: glitch 2.6s steps(1) infinite reverse;
+}
+
+@keyframes glitch {
+  0%,
+  100% {
+    clip-path: inset(100% 0 0);
+  }
+  8% {
+    clip-path: inset(18% 0 62%);
+    translate: -5px 0;
+  }
+  12% {
+    clip-path: inset(66% 0 12%);
+    translate: 5px 0;
+  }
+  16% {
+    clip-path: inset(100% 0 0);
+  }
+}
+
+/* Danh sách repository mọc ra từ một vệ tinh. */
+.branch {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: branch 420ms ease-out forwards;
+}
+
+@keyframes branch {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sprout {
+  animation: sprout 380ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@keyframes sprout {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Reveal: ẩn cho tới khi cuộn tới, xem components/ui/Reveal.tsx. */
+[data-reveal]:not([data-reveal="done"]) {
+  opacity: 0;
+}
+
+:root[data-motion="off"] [data-reveal] {
+  opacity: 1;
+}
+
+/* Màn mở đầu loang màu. */
+@property --hole {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.splash {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  pointer-events: none;
+  animation: splash-end 0s 2.2s forwards;
+}
+
+:root:is([data-splash="off"], [data-motion="off"]) .splash {
+  display: none;
+}
+
+.splash-layer {
+  position: absolute;
+  inset: 0;
+  mask-image: radial-gradient(circle farthest-corner at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 0.4%));
+  animation-name: splash-open;
+  animation-duration: 900ms;
+  animation-timing-function: cubic-bezier(0.7, 0, 0.25, 1);
+  animation-fill-mode: both;
+}
+
+.splash-mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  animation: splash-mark 1s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+@keyframes splash-open {
+  to {
+    --hole: 101%;
+  }
+}
+
+@keyframes splash-mark {
+  0% {
+    opacity: 0;
+    transform: perspective(700px) rotateY(-95deg) scale(0.7);
+  }
+  45%,
+  72% {
+    opacity: 1;
+    transform: perspective(700px) rotateY(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(700px) rotateY(0deg) scale(2.4);
+  }
+}
+
+@keyframes splash-end {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Vệt sáng chạy quanh viền card khi rê chuột. */
+@property --beam {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.beam {
+  position: relative;
+}
+
+.beam::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background: conic-gradient(from var(--beam), transparent 62%, var(--color-primary) 80%, var(--color-accent) 97%, transparent);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms;
+  animation: beam 2.8s linear infinite paused;
+}
+
+.beam:is(:hover, :focus-within)::before {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+@keyframes beam {
+  to {
+    --beam: 360deg;
+  }
+}
+
+/* Chữ trên menu lăn lên khi rê chuột. */
+.roll {
+  position: relative;
+  display: block;
+  overflow: clip;
+}
+
+.roll > span,
+.roll::after {
+  display: block;
+  transition: translate 320ms cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+
+.roll::after {
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  color: var(--color-accent);
+  translate: 0 100%;
+}
+
+a:hover > .roll > span {
+  translate: 0 -100%;
+}
+
+a:hover > .roll::after {
+  translate: 0 0;
+}
+
+/* Tia sáng chạy dọc dòng thời gian theo cuộn trang. */
+.timeline-beam {
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: 1.4rem;
+  width: 1px;
+  margin: 0 !important;
+  list-style: none;
+  background: linear-gradient(var(--color-primary), var(--color-accent));
+  box-shadow: 0 0 12px var(--color-accent);
+  transform-origin: top;
+}
+
+/* Màn hình ảnh chụp ngả ra sau rồi dựng thẳng dậy khi cuộn tới. */
+@supports (animation-timeline: view()) {
+  .timeline-beam {
+    animation: timeline-beam linear both;
+    animation-timeline: view();
+    animation-range: entry 40% exit 10%;
+  }
+
+  .screen-3d {
+    transform-origin: 50% 100%;
+    animation: screen-3d linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+
+@keyframes timeline-beam {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes screen-3d {
+  from {
+    transform: perspective(1200px) rotateX(38deg) scale(0.86);
+  }
+}
+
+.mini-bars {
+  display: flex;
+  height: 1.125rem;
+  align-items: center;
+  gap: 3px;
+}
+
+.mini-bars > span {
+  width: 3px;
+  height: 100%;
+  background: var(--color-accent);
+  animation: mini-bars 900ms ease-in-out infinite alternate;
+}
+
+.mini-bars > :nth-child(2) {
+  animation-delay: -500ms;
+}
+
+.mini-bars > :nth-child(3) {
+  animation-delay: -250ms;
+}
+
+.mini-bars > :nth-child(4) {
+  animation-delay: -750ms;
+}
+
+@keyframes mini-bars {
+  from {
+    transform: scaleY(0.25);
+  }
+}
+
+/* Lọc dự án: chỉ các card trượt, phần còn lại của trang đứng yên. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(root) {
+  display: none;
+}
+
+body > header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  z-index: 10;
+}
+
+::view-transition-group(*) {
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.3, 0.9, 0.2, 1);
+}
+
+/* Tắt hiệu ứng: theo nút trên thanh điều hướng, hoặc theo hệ thống khi script chưa chạy. */
+:root[data-motion="off"] {
+  scroll-behavior: auto;
+}
+
+:root[data-motion="off"] :is(*, ::before, ::after) {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+}
+
+:root[data-motion="off"] :is(.tilt, .btn::before) {
+  transform: none;
+}
+
+:root[data-motion="off"] .branch {
+  stroke-dashoffset: 0;
+}
+
+:root[data-motion="off"] .marquee-track {
+  flex-wrap: wrap;
+  justify-content: center;
+  width: auto;
+}
+
+:root[data-motion="off"] .marquee-track > :last-child {
+  display: none;
+}
+
+:root[data-motion="off"] .glitch::before,
+:root[data-motion="off"] .glitch::after {
+  content: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) {
+    scroll-behavior: auto;
+  }
+
+  :root:not([data-motion]) :is(*, ::before, ::after) {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Lenis tự lo chuyển động nên tắt cuộn mượt của trình duyệt. */
+html.lenis {
+  scroll-behavior: auto;
+}

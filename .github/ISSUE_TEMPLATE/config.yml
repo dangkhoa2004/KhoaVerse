@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Báo cáo lỗ hổng bảo mật
+    url: https://github.com/dangkhoa2004/KhoaVerse/security/policy
+    about: Không đăng chi tiết lỗ hổng công khai. Hãy làm theo chính sách bảo mật.

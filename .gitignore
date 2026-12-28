@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Next.js và bản build
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Kiểm thử
+coverage/
+
+# Biến môi trường và khóa (chỉ commit .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+
+# Triển khai
+.vercel
+
+# Hệ điều hành, trình soạn thảo, nhật ký
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log

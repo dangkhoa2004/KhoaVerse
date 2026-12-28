@@ -1,0 +1,44 @@
+name: Báo lỗi
+description: Có phần nào đó hoạt động hoặc hiển thị không đúng
+title: "[Lỗi] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Lỗi bảo mật xin gửi riêng theo [Chính sách bảo mật](https://github.com/dangkhoa2004/KhoaVerse/security/policy).
+  - type: textarea
+    id: what
+    attributes:
+      label: Chuyện gì đã xảy ra?
+      description: Mô tả lỗi và kết quả bạn mong đợi.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước tái hiện
+      placeholder: |
+        1. Mở trang ...
+        2. Nhấn ...
+        3. Thấy ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Khu vực
+      options: [Mô hình 3D, Điều hướng, Nội dung hoặc bản dịch, Trang dự án, Khả năng truy cập, Hiệu năng, Khác]
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Trình duyệt và thiết bị
+      placeholder: Chrome, Windows 11, máy tính. Ghi cả công nghệ hỗ trợ nếu có.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Ảnh chụp hoặc nhật ký Console
+      description: Che thông tin riêng tư trước khi gửi.
