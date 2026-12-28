@@ -154,6 +154,13 @@ Hình tĩnh trong [`CoreFallback.tsx`](src/components/three/CoreFallback.tsx) d�
 | Sóng trên nút, thanh cuộn, rung icon | [`globals.css`](src/app/globals.css) |
 | Danh sách mọc từ quỹ đạo | [`RepoBranches.tsx`](src/components/three/RepoBranches.tsx) |
 
+## Triển khai GitHub Pages
+
+1. Trong repository, mở **Settings → Pages**, đặt **Source** là **GitHub Actions**. Nếu để **Deploy from a branch**, GitHub sẽ hiển thị README thay vì website.
+2. Mỗi lần push lên `main`, [`pages.yml`](.github/workflows/pages.yml) tự build bản tĩnh và triển khai lên `https://<tài khoản>.github.io/<tên repository>/`.
+
+Bản này không có header bảo mật và tối ưu ảnh tự động vì GitHub Pages chỉ phục vụ tệp tĩnh.
+
 ## Triển khai Vercel
 
 1. Đẩy mã nguồn lên GitHub.

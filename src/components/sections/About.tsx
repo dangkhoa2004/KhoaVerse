@@ -5,6 +5,7 @@ import { CodeWindow } from "@/components/effects/CodeWindow";
 import { DecodeText } from "@/components/effects/DecodeText";
 import { CodeBackdrop, Parallax } from "@/components/effects/Parallax";
 import Image from "next/image";
+import { asset } from "@/lib/site";
 import { useI18n } from "@/components/I18nProvider";
 import { LogoMark } from "@/components/ui/Logo";
 import { Reveal } from "@/components/ui/Reveal";
@@ -34,7 +35,7 @@ export function About() {
           <Reveal className="plate flex flex-col gap-8 bg-surface p-6 sm:flex-row sm:p-9">
             <div className="plate relative grid aspect-square w-32 shrink-0 self-start place-items-center overflow-hidden bg-raised sm:w-44">
               {profile.avatar ? (
-                <Image src={profile.avatar} alt={t.about.avatarAlt} fill sizes="176px" className="object-cover" />
+                <Image src={asset(profile.avatar)} alt={t.about.avatarAlt} fill sizes="176px" className="object-cover" />
               ) : (
                 <LogoMark className="w-3/5" />
               )}

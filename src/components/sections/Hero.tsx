@@ -6,6 +6,7 @@ import { MatrixRain } from "@/components/effects/MatrixRain";
 import { CoreStage } from "@/components/three/CoreStage";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { ExternalLink } from "@/components/ui/ExternalLink";
+import { asset } from "@/lib/site";
 import { profile } from "@/data/profile";
 
 export function Hero() {
@@ -34,7 +35,7 @@ export function Hero() {
                 {t.hero.viewProjects}
               </a>
               {profile.cvUrl && (
-                <a href={profile.cvUrl} download className="btn btn-secondary">
+                <a href={asset(profile.cvUrl)} download className="btn btn-secondary">
                   <Download size={18} aria-hidden="true" />
                   {t.hero.downloadCv}
                 </a>

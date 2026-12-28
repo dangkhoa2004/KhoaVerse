@@ -2,6 +2,7 @@
 
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
+import { asset } from "@/lib/site";
 import Link from "next/link";
 import { useI18n } from "@/components/I18nProvider";
 import { DecodeText } from "@/components/effects/DecodeText";
@@ -98,7 +99,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                 <li key={shot.src} className="first:md:col-span-2">
                   <figure className="screen-3d">
                     <Image
-                      src={shot.src}
+                      src={asset(shot.src)}
                       width={shot.width}
                       height={shot.height}
                       alt={pick(shot.alt)}
