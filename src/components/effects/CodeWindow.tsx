@@ -9,7 +9,7 @@ const files = [
     name: "khoa.ts",
     code: `const khoa = {
   role: "Creative Software Developer",
-  school: "FPT Polytechnic Hà Nội",
+  school: "FPT Polytechnic Hải Phòng",
   builds: ["web", "app", "game"],
 };
 

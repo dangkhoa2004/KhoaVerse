@@ -7,8 +7,8 @@ export const journey: Milestone[] = [
     kind: "education",
     state: "done",
     period: "08/2022 - 12/2024",
-    title: { vi: "FPT Polytechnic", en: "FPT Polytechnic" },
-    subtitle: { vi: "Cao đẳng", en: "College" },
+    title: { vi: "FPT Polytechnic Hải Phòng", en: "FPT Polytechnic Hai Phong" },
+    subtitle: { vi: "Cao Đẳng", en: "College" },
     body: {
       vi: "Học lập trình và bắt đầu tự xây dựng sản phẩm của mình.",
       en: "Studied programming and started to build products of my own.",

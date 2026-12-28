@@ -6,7 +6,7 @@
 
 <p align="center"><strong>Code. Create. Build.</strong></p>
 
-<p align="center">Portfolio 3D tương tác của <a href="https://github.com/dangkhoa2004">Đăng Khoa</a>, Software Developer / Creative Developer, từng học tại FPT Polytechnic Hà Nội.</p>
+<p align="center">Portfolio 3D tương tác của <a href="https://github.com/dangkhoa2004">Đăng Khoa</a>, Software Developer / Creative Developer, từng học tại FPT Polytechnic Hải Phòng.</p>
 
 ![Trang chủ KhoaVerse với mô hình lõi năng lượng 3D](docs/preview.png)
 
