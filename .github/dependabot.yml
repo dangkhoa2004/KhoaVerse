@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      three:
+        patterns: ["three", "@types/three", "@react-three/*"]
+      next-react:
+        patterns: ["next", "eslint-config-next", "react", "react-dom", "@types/react", "@types/react-dom"]
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # eslint-config-next 16 yêu cầu TypeScript < 6.1 và chưa chạy ổn với ESLint 10.
+      - dependency-name: typescript
+        versions: [">=6.1"]
+      - dependency-name: eslint
+        versions: [">=10"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

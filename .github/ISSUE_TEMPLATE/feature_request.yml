@@ -1,0 +1,28 @@
+name: Đề xuất tính năng
+description: Gợi ý cải thiện KhoaVerse
+title: "[Đề xuất] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Vấn đề cần giải quyết
+      description: Người xem đang gặp khó khăn gì?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Giải pháp đề xuất
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Phương án khác hoặc thông tin thêm
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Đóng góp
+      options:
+        - label: Mình có thể tự thực hiện thay đổi này
