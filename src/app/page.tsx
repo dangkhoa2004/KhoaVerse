@@ -4,6 +4,7 @@ import { Contact } from "@/components/sections/Contact";
 import { Hero } from "@/components/sections/Hero";
 import { Journey } from "@/components/sections/Journey";
 import { Projects } from "@/components/sections/Projects";
+import { Soundstage } from "@/components/sections/Soundstage";
 import { Skills } from "@/components/sections/Skills";
 import { profile } from "@/data/profile";
 import { siteUrl } from "@/lib/site";
@@ -28,6 +29,7 @@ export default function HomePage() {
       <About />
       <Skills />
       <Projects />
+      <Soundstage />
       <Journey />
       <Contact />
     </>

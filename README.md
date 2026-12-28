@@ -14,20 +14,25 @@ Website chưa được triển khai công khai nên README này chưa có liên 
 
 ## Tính năng
 
-- Mô hình 3D dựng hoàn toàn bằng code, không tải model. Có thể kéo để xoay, rê chuột để vỏ giáp mở ra, phóng to trong giới hạn và làm nổi từng quỹ đạo.
+- Mô hình 3D dựng hoàn toàn bằng code, không tải model. Có thể kéo để xoay, rê chuột để vỏ giáp mở ra và phóng to trong giới hạn.
+- Rê hoặc chạm vào chấm sáng Web, Ứng dụng, Game trên quỹ đạo để mọc ra danh sách dự án của nhóm đó.
+- Cuộn mượt, parallax trên toàn trang, mưa ký tự matrix, cửa sổ code tự gõ, nút gợn sóng, card nghiêng theo con trỏ. Nút chưa dùng được sẽ rung và báo đỏ kèm lý do.
+- Màn mở đầu Splash Reveal, chỉ hiện một lần mỗi phiên. Các khối xuất hiện bằng 7 kiểu 3D và loang màu được bốc ngẫu nhiên, mỗi lần tải trang một khác.
+- Tagline đổi độ đậm theo con trỏ và theo nhạc, kèm audio visualizer. Nhạc nền do trình duyệt tự sinh bằng Web Audio, chỉ phát khi bấm nút.
+- Nút bật, tắt toàn bộ hiệu ứng trên thanh điều hướng, ghi nhớ lựa chọn.
 - Giao diện tiếng Việt (mặc định) và tiếng Anh, lưu lựa chọn trên trình duyệt.
-- Dự án có bộ lọc và trang chi tiết riêng.
+- Toàn bộ repository công khai trên GitHub, có bộ lọc Web, Ứng dụng, Game và trang chi tiết riêng.
 - Tự thay mô hình bằng hình tĩnh khi trình duyệt không chạy được WebGL.
 - Dùng được bằng bàn phím, tôn trọng thiết lập giảm chuyển động.
 - Metadata, Open Graph, dữ liệu có cấu trúc, sitemap và robots.txt.
-- Nút CV, email, Facebook, LinkedIn, Live Demo chỉ hiện khi đã có dữ liệu thật.
+- Nút CV, email, Facebook, LinkedIn chỉ hiện khi đã có dữ liệu thật.
 
 ## Tech stack
 
 | Phần | Công nghệ |
 | --- | --- |
 | Framework | Next.js 16 (App Router), React 19, TypeScript strict |
-| Giao diện | Tailwind CSS 4, Motion for React, Lucide React |
+| Giao diện | Tailwind CSS 4, Motion for React, Lenis, Lucide React |
 | 3D | Three.js, React Three Fiber, Drei |
 | Chất lượng | ESLint 9, Vitest, GitHub Actions |
 
@@ -78,6 +83,7 @@ src/
     layout/             Header, Footer, trang lỗi
     sections/           Hero, About, Skills, Projects, Journey, Contact
     projects/           Thumbnail, liên kết và chi tiết dự án
+    effects/            Cuộn mượt, parallax, matrix, code tự gõ, card nghiêng
     three/              Mô hình 3D, cảnh, hình tĩnh thay thế
     ui/                 Logo, icon, hiệu ứng xuất hiện
   data/                 profile, projects, skills, journey
@@ -109,9 +115,11 @@ Website không có form liên hệ vì chưa có dịch vụ gửi thư. Nếu m
 Thêm một mục vào [`src/data/projects.ts`](src/data/projects.ts). Trang `/projects/<slug>` và sitemap được tạo tự động.
 
 - `slug` chỉ gồm chữ thường không dấu, số và dấu gạch ngang.
-- `category` là `web` hoặc `game`. `status` là `live`, `development` hoặc `planning`.
-- `thumbnail: "default"` dùng hình lõi năng lượng. Muốn hình riêng, vẽ thêm trong [`ProjectArt.tsx`](src/components/projects/ProjectArt.tsx).
-- Chỉ điền `sourceUrl` và `liveDemo` khi có URL thật.
+- `category` là `web`, `app` hoặc `game`. Dự án tự xuất hiện trên quỹ đạo tương ứng của mô hình 3D.
+- `featured: true` hiện dự án thành hàng lớn, bỏ trống thì nằm trong lưới.
+- `status` là `live`, `development` hoặc `planning`.
+- `thumbnail: "core"` dùng hình lõi năng lượng. Muốn hình riêng, vẽ thêm trong [`small-scenes.tsx`](src/components/projects/small-scenes.tsx).
+- Chỉ điền `sourceUrl` và `liveDemo` khi có URL thật. Nếu bỏ trống, nút Mã nguồn (và Dùng thử với dự án web) chuyển sang trạng thái khóa.
 - Đặt ảnh chụp vào `public/images/projects/` rồi khai báo trong `screenshots`.
 
 ### Kỹ năng và hành trình
@@ -130,6 +138,21 @@ Thêm một mục vào [`src/data/projects.ts`](src/data/projects.ts). Trang `/p
 | Giới hạn phóng to và góc xoay dọc | [`controls.ts`](src/components/three/controls.ts) |
 
 Hình tĩnh trong [`CoreFallback.tsx`](src/components/three/CoreFallback.tsx) dùng chung hình học và quỹ đạo với cảnh 3D. Canvas tạm dừng khi ra khỏi màn hình hoặc khi chuyển tab.
+
+## Tùy chỉnh hiệu ứng
+
+| Muốn đổi | Sửa ở |
+| --- | --- |
+| Độ mượt khi cuộn (`lerp`) | [`PageEffects.tsx`](src/components/effects/PageEffects.tsx) |
+| Khoảng trôi parallax (`shift`), ký hiệu nền | [`Parallax.tsx`](src/components/effects/Parallax.tsx) và từng section |
+| Ký tự, tốc độ, màu của matrix | [`MatrixRain.tsx`](src/components/effects/MatrixRain.tsx) |
+| Các kiểu reveal ngẫu nhiên | [`reveal-variants.ts`](src/components/effects/reveal-variants.ts) |
+| Màn mở đầu | [`Splash.tsx`](src/components/effects/Splash.tsx) và `.splash` trong `globals.css` |
+| Tagline và visualizer | [`Soundstage.tsx`](src/components/sections/Soundstage.tsx) |
+| Giai điệu, nhịp, âm lượng nhạc nền | [`audio.ts`](src/lib/audio.ts) |
+| Đoạn mã tự gõ | [`CodeWindow.tsx`](src/components/effects/CodeWindow.tsx) |
+| Sóng trên nút, thanh cuộn, rung icon | [`globals.css`](src/app/globals.css) |
+| Danh sách mọc từ quỹ đạo | [`RepoBranches.tsx`](src/components/three/RepoBranches.tsx) |
 
 ## Triển khai Vercel
 
@@ -151,6 +174,7 @@ Mã nguồn dùng [giấy phép MIT](LICENSE). Giấy phép này không áp dụ
 
 - **Font:** Saira và Be Vietnam Pro theo SIL Open Font License 1.1. Tệp font không nằm trong repository, nhưng bản build tải về và phân phối cùng website, vì vậy giấy phép được lưu ở [OFL.txt](OFL.txt).
 - **Logo công nghệ:** đường vẽ từ [Simple Icons](https://simpleicons.org) (CC0 1.0). Tên và nhãn hiệu thuộc về chủ sở hữu tương ứng.
+- **Ảnh chụp dự án:** ảnh giao diện KhoaForge, VoxLabs và Badge Preview Service của Đăng Khoa.
 - **Icon giao diện:** [Lucide](https://lucide.dev) (ISC).
 - **Quy tắc ứng xử:** dựa trên [Contributor Covenant](https://www.contributor-covenant.org) (CC BY 4.0).
 

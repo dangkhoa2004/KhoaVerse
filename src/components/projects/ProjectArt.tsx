@@ -1,11 +1,19 @@
 import { CoreFallback } from "@/components/three/CoreFallback";
 import type { Project } from "@/types";
+import type { ReactNode } from "react";
+import { smallScenes } from "./small-scenes";
+
+const scenes: Partial<Record<Project["thumbnail"], () => ReactNode>> = {
+  forge: ForgeArt,
+  realm: RealmArt,
+  ...smallScenes,
+};
 
 /** Thumbnail vẽ bằng SVG, không cần tải ảnh. */
 export function ProjectArt({ kind }: { kind: Project["thumbnail"] }) {
-  if (kind === "forge") return <ForgeArt />;
-  if (kind === "realm") return <RealmArt />;
-  return <CoreFallback className="size-full" />;
+  const Scene = scenes[kind];
+  if (Scene) return <Scene />;
+  return <CoreFallback className="size-full bg-[radial-gradient(circle,#1f1a4a,#0d1122_70%)]" />;
 }
 
 /** KhoaForge: ba lớp Components, Templates, Studio xếp chồng theo phối cảnh đẳng trục. */

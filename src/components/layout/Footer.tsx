@@ -5,6 +5,7 @@ import { useI18n } from "@/components/I18nProvider";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Logo } from "@/components/ui/Logo";
+import { scrollToTarget } from "@/lib/scroll";
 import { profile } from "@/data/profile";
 
 export function Footer({ year }: { year: number }) {
@@ -28,7 +29,7 @@ export function Footer({ year }: { year: number }) {
             type="button"
             className="text-link"
             onClick={() => {
-              window.scrollTo({ top: 0 });
+              scrollToTarget("top");
               document.getElementById("main")?.focus({ preventScroll: true });
             }}
           >

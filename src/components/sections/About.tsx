@@ -1,6 +1,9 @@
 "use client";
 
 import { MousePointerClick, Play, UserRound } from "lucide-react";
+import { CodeWindow } from "@/components/effects/CodeWindow";
+import { DecodeText } from "@/components/effects/DecodeText";
+import { CodeBackdrop, Parallax } from "@/components/effects/Parallax";
 import Image from "next/image";
 import { useI18n } from "@/components/I18nProvider";
 import { LogoMark } from "@/components/ui/Logo";
@@ -20,10 +23,11 @@ export function About() {
   ] as const;
 
   return (
-    <section id="about" aria-labelledby="about-title" className="section">
+    <section id="about" aria-labelledby="about-title" className="section relative isolate">
+      <CodeBackdrop left="{" right="}" />
       <div className="container-page">
         <h2 id="about-title" className="heading max-w-3xl">
-          {t.about.title}
+          <DecodeText text={t.about.title} />
         </h2>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-[1.35fr_1fr]">
@@ -57,21 +61,28 @@ export function About() {
           </Reveal>
         </div>
 
-        <h3 className="heading-sm mt-16">{t.about.approach}</h3>
-        <ul className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-3">
-          {profile.highlights.map((item, index) => {
-            const Icon = icons[item.icon];
-            return (
-              <Reveal as="li" key={item.icon} index={index} className="flex gap-4">
-                <Icon size={24} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
-                <div>
-                  <h4 className="font-semibold">{pick(item.title)}</h4>
-                  <p className="mt-1 text-muted">{pick(item.body)}</p>
-                </div>
-              </Reveal>
-            );
-          })}
-        </ul>
+        <div className="mt-16 grid grid-cols-1 items-center gap-x-14 gap-y-12 lg:grid-cols-[1.25fr_1fr]">
+          <Parallax shift={34}>
+            <CodeWindow />
+          </Parallax>
+          <div>
+            <h3 className="heading-sm">{t.about.approach}</h3>
+            <ul className="mt-6 space-y-7">
+              {profile.highlights.map((item, index) => {
+                const Icon = icons[item.icon];
+                return (
+                  <Reveal as="li" key={item.icon} index={index} className="flex gap-4">
+                    <Icon size={24} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                    <div>
+                      <h4 className="font-semibold">{pick(item.title)}</h4>
+                      <p className="mt-1 text-muted">{pick(item.body)}</p>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );

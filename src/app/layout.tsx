@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro, Saira } from "next/font/google";
 import type { ReactNode } from "react";
+import { PageEffects } from "@/components/effects/PageEffects";
+import { StarField } from "@/components/effects/Parallax";
+import { bootScript, Splash } from "@/components/effects/Splash";
 import { I18nProvider } from "@/components/I18nProvider";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SkipLink } from "@/components/layout/SkipLink";
-import { MotionProvider } from "@/components/MotionProvider";
 import { profile } from "@/data/profile";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -19,8 +21,7 @@ const beVietnam = Be_Vietnam_Pro({
 });
 
 const title = `${profile.brand} | ${profile.name}, Creative Software Developer`;
-const description =
-  "Portfolio 3D tương tác của Đăng Khoa, lập trình viên tại FPT Polytechnic Hà Nội. Khám phá các dự án website, ứng dụng và game.";
+const description = "Portfolio 3D tương tác của Đăng Khoa, lập trình viên tại FPT Polytechnic Hà Nội. Khám phá các dự án website, ứng dụng và game.";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
@@ -45,20 +46,22 @@ export const viewport: Viewport = { themeColor: "#080b16", colorScheme: "dark" }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="vi" data-scroll-behavior="smooth" className={`${saira.variable} ${beVietnam.variable}`}>
+    <html lang="vi" data-scroll-behavior="smooth" className={`${saira.variable} ${beVietnam.variable}`} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <noscript>
-          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+          <style>{"[data-reveal]{opacity:1!important}"}</style>
         </noscript>
+        <Splash />
         <I18nProvider>
-          <MotionProvider>
-            <SkipLink />
-            <Header />
-            <main id="main" tabIndex={-1} className="outline-none">
-              {children}
-            </main>
-            <Footer year={new Date().getFullYear()} />
-          </MotionProvider>
+          <PageEffects />
+          <StarField />
+          <SkipLink />
+          <Header />
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
+          <Footer year={new Date().getFullYear()} />
         </I18nProvider>
       </body>
     </html>

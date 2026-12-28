@@ -1,5 +1,5 @@
 import { centroid, icosahedronFaces, shrink, type Vec3 } from "@/lib/icosahedron";
-import { orbits } from "./orbits";
+import { orbits, type OrbitId } from "./orbits";
 
 /** Hình chiếu 2D của chính mô hình 3D: dùng khi đang tải và khi không có WebGL. */
 const YAW = 0.35;
@@ -37,6 +37,11 @@ const rings = orbits.map((orbit) => {
   const [sx, sy] = at(orbit.phase);
   return { ...orbit, back: path(false), front: path(true), x: (sx * SCALE).toFixed(1), y: (-sy * SCALE).toFixed(1) };
 });
+
+/** Vị trí vệ tinh trên hình tĩnh, từ 0 đến 1. */
+export const staticSatellites = Object.fromEntries(
+  rings.map((ring) => [ring.id, { x: 0.5 + Number(ring.x) / 400, y: 0.5 + Number(ring.y) / 400 }]),
+) as Record<OrbitId, { x: number; y: number }>;
 
 export function CoreFallback({ className }: { className?: string }) {
   return (

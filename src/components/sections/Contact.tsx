@@ -3,6 +3,9 @@
 import { Copy, Mail } from "lucide-react";
 import { useState } from "react";
 import { useI18n } from "@/components/I18nProvider";
+import { DecodeText } from "@/components/effects/DecodeText";
+import { MatrixRain } from "@/components/effects/MatrixRain";
+import { CodeBackdrop } from "@/components/effects/Parallax";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Reveal } from "@/components/ui/Reveal";
@@ -24,10 +27,15 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="section border-t border-line">
+    <section id="contact" aria-labelledby="contact-title" className="section relative isolate border-t border-line">
+      <MatrixRain className="opacity-45 [mask-image:linear-gradient(90deg,rgb(0_0_0/0.15)_30%,#000)]" />
+      <CodeBackdrop left="<" right="/>" />
       <Reveal className="container-page">
-        <h2 id="contact-title" className="max-w-4xl font-display text-[clamp(2.4rem,6.5vw,5rem)] font-semibold leading-[1.1] tracking-[-0.02em] [font-stretch:116%]">
-          {t.contact.title}
+        <h2
+          id="contact-title"
+          className="max-w-4xl font-display text-[clamp(2.4rem,6.5vw,5rem)] font-semibold leading-[1.1] tracking-[-0.02em] [font-stretch:116%]"
+        >
+          <DecodeText text={t.contact.title} />
         </h2>
         <p className="mt-6 max-w-xl text-lg text-muted">{email ? t.contact.withEmail : t.contact.withoutEmail}</p>
         {email && <p className="mt-4 text-xl font-medium break-all">{email}</p>}

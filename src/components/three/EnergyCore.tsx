@@ -3,7 +3,8 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
-import { initialControls, type CoreControls } from "./controls";
+import { readLevel } from "@/lib/audio";
+import { BLEED, type CoreControls } from "./controls";
 import { orbits, type OrbitConfig } from "./orbits";
 import { createGlowTexture, createParticleGeometry, createShell, createTrailGeometry } from "./shell";
 
@@ -20,7 +21,7 @@ export function EnergyCore({ controlsRef, lite, reducedMotion }: Props) {
   const crystal = useRef<THREE.Mesh>(null);
   const glow = useRef<THREE.Sprite>(null);
   const particles = useRef<THREE.Points>(null);
-  const view = useRef({ yaw: initialControls.yaw - (reducedMotion ? 0 : 0.9), pitch: 0, open: reducedMotion ? 0.24 : 0, time: 0 });
+  const view = useRef({ yaw: reducedMotion ? 0.35 : -0.55, pitch: 0, open: reducedMotion ? 0.24 : 0, time: 0 });
 
   const [shell] = useState(() => createShell());
   const [glowTexture] = useState(() => createGlowTexture());
@@ -40,18 +41,22 @@ export function EnergyCore({ controlsRef, lite, reducedMotion }: Props) {
     const delta = Math.min(rawDelta, 0.05);
     const current = view.current;
 
-    if (!reducedMotion) {
+    if (!reducedMotion && !controls.paused) {
       current.time += delta;
       if (!controls.dragging) controls.yaw += delta * 0.16;
     }
 
+    if (controls.paused) return;
+
     const targetYaw = controls.yaw + (reducedMotion ? 0 : controls.pointerX * 0.28);
     const targetPitch = controls.pitch + (reducedMotion ? 0 : controls.pointerY * 0.16);
-    const targetOpen = controls.hovering || controls.dragging ? 0.46 : 0.24;
+    // Khi bật nhạc, vỏ giáp và quầng sáng phập phồng theo âm lượng.
+    const level = reducedMotion ? 0 : readLevel();
+    const targetOpen = controls.hovering || controls.dragging ? 0.46 : 0.24 + level * 0.55;
 
     current.yaw = damp(current.yaw, targetYaw, 5, delta);
     current.pitch = damp(current.pitch, targetPitch, 5, delta);
-    current.open = damp(current.open, targetOpen, 3.2, delta);
+    current.open = damp(current.open, targetOpen, level > 0 ? 9 : 3.2, delta);
     shell.update(current.time, current.open);
 
     if (root.current) {
@@ -59,7 +64,7 @@ export function EnergyCore({ controlsRef, lite, reducedMotion }: Props) {
       root.current.scale.setScalar(damp(root.current.scale.x, controls.zoom, 6, delta));
     }
     if (crystal.current) crystal.current.rotation.set(current.time * 0.21, -current.time * 0.34, 0);
-    if (glow.current) glow.current.scale.setScalar(3.1 + current.open * 4 + Math.sin(current.time * 1.1) * 0.08);
+    if (glow.current) glow.current.scale.setScalar(3.1 + current.open * 4 + level * 1.6 + Math.sin(current.time * 1.1) * 0.08);
     if (particles.current) particles.current.rotation.y = -current.time * 0.03;
 
     // Ở chế độ giảm chuyển động, canvas chỉ vẽ khi cần. Xin thêm khung hình đến khi mô hình đứng yên.
@@ -125,18 +130,25 @@ interface OrbitProps {
 function Orbit({ orbit, controlsRef, reducedMotion, lite }: OrbitProps) {
   const spinner = useRef<THREE.Group>(null);
   const satellite = useRef<THREE.Mesh>(null);
+  const [projected] = useState(() => new THREE.Vector3());
   const trailMaterial = useRef<THREE.MeshBasicMaterial>(null);
   const [trail] = useState(() => createTrailGeometry(orbit.radius, 1.7, orbit.speed > 0 ? 1 : -1));
 
   useEffect(() => () => trail.dispose(), [trail]);
 
-  useFrame((_, rawDelta) => {
+  useFrame((state, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05);
-    const { highlight } = controlsRef.current;
+    const { highlight, paused, satellites } = controlsRef.current;
     const active = highlight === orbit.id;
     const dimmed = highlight !== null && !active;
-    if (spinner.current && !reducedMotion) spinner.current.rotation.z += delta * orbit.speed * (active ? 1.8 : 1);
-    if (satellite.current) satellite.current.scale.setScalar(damp(satellite.current.scale.x, active ? 1.75 : 1, 6, delta));
+    if (spinner.current && !reducedMotion && !paused) spinner.current.rotation.z += delta * orbit.speed;
+    if (satellite.current) {
+      satellite.current.scale.setScalar(damp(satellite.current.scale.x, active ? 1.75 : 1, 6, delta));
+      satellite.current.getWorldPosition(projected).project(state.camera);
+      const position = satellites[orbit.id];
+      position.x = ((projected.x + 1) / 2) * (1 + BLEED * 2) - BLEED;
+      position.y = ((1 - projected.y) / 2) * (1 + BLEED * 2) - BLEED;
+    }
     if (trailMaterial.current) {
       trailMaterial.current.opacity = damp(trailMaterial.current.opacity, dimmed ? 0.15 : active ? 1 : 0.8, 6, delta);
     }

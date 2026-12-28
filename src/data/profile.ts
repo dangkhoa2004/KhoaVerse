@@ -15,8 +15,8 @@ export const profile: Profile = {
 
   avatar: undefined, // "/images/avatar.webp"
   email: undefined, // "ban@tenmien"
-  facebook: undefined, // "https://www.facebook.com/..."
-  linkedin: undefined, // "https://www.linkedin.com/in/..."
+  facebook: "https://www.facebook.com/dangkh0a2004",
+  linkedin: "https://www.linkedin.com/in/khoa-cao-%C4%91%C4%83ng-94051a390/",
   cvUrl: undefined, // "/cv.pdf"
 
   intro: {

@@ -3,6 +3,8 @@
 import { FolderGit2, GraduationCap, Telescope } from "lucide-react";
 import Link from "next/link";
 import { useI18n } from "@/components/I18nProvider";
+import { DecodeText } from "@/components/effects/DecodeText";
+import { CodeBackdrop } from "@/components/effects/Parallax";
 import { Reveal } from "@/components/ui/Reveal";
 import { journey } from "@/data/journey";
 
@@ -16,16 +18,18 @@ function formatDate(date: string, locale: string) {
 export function Journey() {
   const { t, pick, locale } = useI18n();
   return (
-    <section id="journey" aria-labelledby="journey-title" className="section border-t border-line bg-[#0b0f1d]">
+    <section id="journey" aria-labelledby="journey-title" className="section relative isolate border-t border-line bg-[#0b0f1d]/75">
+      <CodeBackdrop left="(" right=")" />
       <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.6fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 id="journey-title" className="heading">
-            {t.journey.title}
+            <DecodeText text={t.journey.title} />
           </h2>
           <p className="mt-3 max-w-sm text-lg text-muted">{t.journey.intro}</p>
         </div>
 
         <ol className="relative space-y-10 before:absolute before:bottom-6 before:left-[1.4rem] before:top-6 before:w-px before:bg-line">
+          <li aria-hidden="true" role="presentation" className="timeline-beam" />
           {journey.map((item, index) => {
             const Icon = icons[item.kind];
             return (

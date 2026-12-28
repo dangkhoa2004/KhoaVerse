@@ -25,7 +25,7 @@ export interface Profile {
   career: Localized;
 }
 
-export type ProjectCategory = "web" | "game";
+export type ProjectCategory = "web" | "app" | "game";
 export type ProjectStatus = "live" | "development" | "planning";
 
 export interface Project {
@@ -33,7 +33,10 @@ export interface Project {
   name: string;
   category: ProjectCategory;
   status: ProjectStatus;
-  thumbnail: "forge" | "realm" | "default";
+  /** Hiện thành hàng lớn thay vì card trong lưới. */
+  featured?: boolean;
+  thumbnail:
+    "core" | "forge" | "realm" | "network" | "planner" | "moments" | "voice" | "hanzi" | "tiles" | "cinema" | "receipt" | "badges" | "readme";
   summary: Localized;
   overview: Localized<string[]>;
   features: { title: Localized; body: Localized }[];
@@ -45,7 +48,7 @@ export interface Project {
   screenshots?: { src: string; width: number; height: number; alt: Localized; caption: Localized }[];
 }
 
-export type SkillGroupId = "frontend" | "backend" | "tools" | "game";
+export type SkillGroupId = "frontend" | "backend" | "app" | "tools" | "game";
 
 export interface Skill {
   name: string;

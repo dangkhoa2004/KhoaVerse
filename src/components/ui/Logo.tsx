@@ -17,11 +17,16 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-export function Logo() {
+/** compact: nhường chỗ cho nút dừng nhạc trên màn hình nhỏ. */
+export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5">
       <LogoMark className="size-8" />
-      <span className="font-display text-lg font-semibold tracking-tight [font-stretch:112%]">KhoaVerse</span>
+      <span
+        className={`font-display text-lg font-semibold tracking-tight max-[359px]:sr-only ${compact ? "max-sm:sr-only" : ""} [font-stretch:112%]`}
+      >
+        KhoaVerse
+      </span>
     </span>
   );
 }
